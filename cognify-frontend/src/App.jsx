@@ -1,13 +1,15 @@
+
 import React from 'react'
-import Login from './pages/auth/Login'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import Dashboard from './pages/dashboard/Dashboard'
+import Landing from './pages/landing/Landing'
 
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace /> } />
+      <Route path="/" element={<Landing />} />
 
       <Route path="/login" element={<Login />} />
 
@@ -15,7 +17,8 @@ const App = () => {
 
       <Route path="/dashboard" element={<Dashboard />} />
 
-     </Routes>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 
